@@ -1,9 +1,9 @@
 Weak_id:
 	
-Low: The ID is easy to predict and likely doesn’t change
+Low: The ID is easy to predict and likely doesn’t change                                 
 ![image_2024-04-06_140059474](https://github.com/Jordan-Scott-1/dvwa_report/assets/84673700/a2b0fd77-a8fc-4fc1-92dc-f26ec9588f16)
 
-Medium: ID still is somewhat random at appearance, but there is a pattern if looked closely
+Medium: ID still is somewhat random at appearance, but there is a pattern if looked closely         
 ![image_2024-04-06_140724393](https://github.com/Jordan-Scott-1/dvwa_report/assets/84673700/5240bbd5-784d-48b2-9b51-11cb978b2fa8)
 
 High: Extra flags of protection on the ID, and value's are more random

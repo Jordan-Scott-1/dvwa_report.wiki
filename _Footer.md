@@ -11,8 +11,6 @@ High: Will resize the image as well as check the file type.
 
 Impossible: Will do all the above as well as strip any non-image code from the file
 
-
-
 Weak_id:
 	
 Low: The ID is easy to predict and likely doesn’t change                                 
@@ -41,6 +39,9 @@ A vulnerability that allows an attacker to circumvent the authentication process
 * High: No changes made from Medium
 
 * Impossible: No changes made from High
+
+***
+
 
 **Brute Force**
 A type of attack that systematically checks all possible passwords or keys until the correct one is found. This vulnerability occurs when an application does not implement rate limiting or account lockout mechanisms after several failed authentication attempts.

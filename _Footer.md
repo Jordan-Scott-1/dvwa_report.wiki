@@ -29,8 +29,11 @@ Impossible: ID is tied to the domain on top of randomization, adding further pro
 
 **Auth Bypass (Authentication Bypass)**
 A vulnerability that allows an attacker to circumvent the authentication process of a web application or system, gaining unauthorized access to functionalities or data that are supposed to be restricted. This can occur due to flaws in the logic used to validate user credentials or session management.
+***
+
 * Low: This level does not contain any specific security measures or checks related to the authentication bypass scenario. 
-> 
+> * Original Code Snippet:
+
 * Medium:
 * High:
 * Impossible:

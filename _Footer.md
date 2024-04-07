@@ -29,7 +29,8 @@ Impossible: ID is tied to the domain on top of randomization, adding further pro
 
 **Auth Bypass (Authentication Bypass)**
 A vulnerability that allows an attacker to circumvent the authentication process of a web application or system, gaining unauthorized access to functionalities or data that are supposed to be restricted. This can occur due to flaws in the logic used to validate user credentials or session management.
-* Low:
+* Low: This level does not contain any specific security measures or checks related to the authentication bypass scenario. 
+> 
 * Medium:
 * High:
 * Impossible:
@@ -38,7 +39,6 @@ A vulnerability that allows an attacker to circumvent the authentication process
 **Brute Force**
 A type of attack that systematically checks all possible passwords or keys until the correct one is found. This vulnerability occurs when an application does not implement rate limiting or account lockout mechanisms after several failed authentication attempts.
 * Low:
-* * f
 * Medium:
 * High:
 * Impossible:

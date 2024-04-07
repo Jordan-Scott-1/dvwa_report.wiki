@@ -29,120 +29,349 @@ Impossible: ID is tied to the domain on top of randomization, adding further pro
 
 **Auth Bypass (Authentication Bypass)**
 A vulnerability that allows an attacker to circumvent the authentication process of a web application or system, gaining unauthorized access to functionalities or data that are supposed to be restricted. This can occur due to flaws in the logic used to validate user credentials or session management.
-***
 
-* Low: This level does not contain any specific security measures or checks related to the authentication bypass scenario. 
-> * Original Code Snippet:
+* Low: This level does not contain any specific security measures or checks related to authentication bypass. 
 
-* Medium:
-* High:
-* Impossible:
+* Medium: 
+> * Original Code: ENTERIMAGEHERE
+> > * Explanation: This code checks if the current user is not an admin and, if so, returns an HTTP 403 Forbidden response. It's a basic form of role validation that prevents non-admin users from accessing certain functionalities.
+> > * Improvement: The introduction of this check prevents non-admin users from accessing from accessing the page. 
+> > * Alternative Code: ENTERIMAGEHERE
+> > * Explanation: This alternative is also insecure because session variables can be manipulated if the application is vulnerable to session fixation or hijacking.
 
+* High: No changes made from Medium
+
+* Impossible: No changes made from High
 
 **Brute Force**
 A type of attack that systematically checks all possible passwords or keys until the correct one is found. This vulnerability occurs when an application does not implement rate limiting or account lockout mechanisms after several failed authentication attempts.
-* Low:
+
+* Low: 
+> * Original Code: ENTERIMAGEHERE
+> * Explanation: Uses insecure MD5 hashing for passwords. No mechanism to prevent brute force attacks.
+> * Alternate Code: 
+
 * Medium:
-* High:
+> * Original Code: ENTERIMAGEHERE
+> * Explanation: Introduces a delay (sleep(2);) on failed login attempts to slow down brute force attacks but remains limited in effectiveness.
+> * Alternate Code: 
+
+* High: 
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
+
 * Impossible:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
 
 **Command Injection**
 A security vulnerability that allows an attacker to execute arbitrary commands on the host operating system via a vulnerable application. This usually occurs when an application passes unsafe user-supplied data (forms, cookies, HTTP headers, etc.) to a system shell.
+
 * Low:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
+
 * Medium:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
+
 * High:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
+
 * Impossible:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
 
 **CSP Bypass**
 A technique used to evade the protections provided by Content Security Policy (CSP), which is designed to prevent various types of attacks, including Cross-Site Scripting (XSS) and data injection attacks.
+
 * Low:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
+
 * Medium:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
+
 * High:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
+
 * Impossible:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
 
 **CSRF (Cross-Site Request Forgery)**
 An attack that forces an end user to execute unwanted actions on a web application in which they're currently authenticated. CSRF exploits the trust a web application has in the user's browser.
+
 * Low:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
+
 * Medium:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
+
 * High:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
+
 * Impossible:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
 
 **File Inclusion**
 A vulnerability that occurs when a script includes files without properly sanitizing the input. This can lead to Local File Inclusion (LFI) or Remote File Inclusion (RFI), allowing attackers to execute arbitrary PHP code or include malicious files.
 * Low:
+
 * Medium:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
+
 * High:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
+
 * Impossible:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
 
 **File Upload**
 When a web application allows the uploading of files without properly validating their size, type, or content. This can lead to the execution of malicious scripts or code on the server or other users' browsers.
+
 * Low:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
+
 * Medium:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
+
 * High:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
+
 * Impossible:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
 
 **Insecure CAPTCHA**
 A flaw in the CAPTCHA implementation that makes it easier for automated bots to bypass the CAPTCHA verification, leading to spam, automated registrations, or brute force attacks.
+
 * Low:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
+
 * Medium:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
+
 * High:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
+
 * Impossible:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
 
 **JavaScript**
 Refers to vulnerabilities within JavaScript code or its environment. While not a vulnerability in itself, insecure JavaScript practices can lead to a range of issues, including Cross-Site Scripting (XSS), sensitive data exposure, and client-side logic manipulation.
+
 * Low:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
+
 * Medium:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
+
 * High:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
+
 * Impossible:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
 
 **Open HTTP Redirect**
 A vulnerability where an application accepts untrusted input that could cause the web application to redirect the request to a URL contained within untrusted input. This can lead to phishing attacks or the redirection to malicious sites.
+
 * Low:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
+
 * Medium:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
+
 * High:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
+
 * Impossible:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
 
 **SQL Injection**
 A code injection technique that might destroy your database. It is one of the most common web hacking techniques. It can allow attackers to spoof identity, tamper with existing data, cause repudiation issues such as voiding transactions or changing balances, allow the complete disclosure of all data on the system, destroy the data or make it otherwise unavailable, and become administrators of the database server.
+
 * Low:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
+
 * Medium:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
+
 * High:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
+
 * Impossible:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
 
 **SQL Injection (Blind)**
 A type of SQL Injection attack that asks the database true or false questions and determines the answer based on the application's response. This attack is used when the attacker is unable to see the result of an attack directly.
+
 * Low:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
+
 * Medium:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
+
 * High:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
+
 * Impossible:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
 
 **Weak Session IDs**
 A vulnerability where session IDs are not generated using a secure enough mechanism, making them predictable or easily guessable. This can lead to session hijacking attacks.
+
 * Low:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
+
 * Medium:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
+
 * High:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
+
 * Impossible:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
 
 **XSS (Cross-Site Scripting) - DOM**
 A type of XSS where the attack payload is executed as a result of modifying the DOM "environment" in the victim’s browser used by the original client-side script, so that the client-side code runs in an "unexpected" manner. That is, the page itself (the HTTP response that is) does not change, but the client-side code contained in the page executes differently due to the malicious modifications that have occurred in the DOM environment.
+
 * Low:
+
 * Medium:
+
 * High:
+
 * Impossible:
 
 **XSS (Cross-Site Scripting) - Reflected**
 A vulnerability that occurs when an application includes some unescaped user input in its output, allowing an attacker to craft a URL that, when visited by another user, will execute malicious scripts in the user's browser under the domain of the application.
+
 * Low:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
+
 * Medium:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
+
 * High:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
+
 * Impossible:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
 
 **XSS (Cross-Site Scripting) - Stored**
+
 Occurs when a web application gathers input from a user which might be malicious, then stores that input in a data store for later use. The input is then displayed to users in a web page without being checked for malicious content.
+
 * Low:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
+
 * Medium:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
+
 * High:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
+
 * Impossible:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code: 
 
 
 

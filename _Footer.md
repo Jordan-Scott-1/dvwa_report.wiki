@@ -137,7 +137,11 @@ An attack that forces an end user to execute unwanted actions on a web applicati
 
 **File Inclusion**
 A vulnerability that occurs when a script includes files without properly sanitizing the input. This can lead to Local File Inclusion (LFI) or Remote File Inclusion (RFI), allowing attackers to execute arbitrary PHP code or include malicious files.
+
 * Low:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code:
 
 * Medium:
 > * Original Code: 
@@ -319,12 +323,24 @@ A vulnerability where session IDs are not generated using a secure enough mechan
 A type of XSS where the attack payload is executed as a result of modifying the DOM "environment" in the victim’s browser used by the original client-side script, so that the client-side code runs in an "unexpected" manner. That is, the page itself (the HTTP response that is) does not change, but the client-side code contained in the page executes differently due to the malicious modifications that have occurred in the DOM environment.
 
 * Low:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code:
 
 * Medium:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code:
 
 * High:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code:
 
 * Impossible:
+> * Original Code: 
+> * Explanation:
+> * Alternate Code:
 
 **XSS (Cross-Site Scripting) - Reflected**
 A vulnerability that occurs when an application includes some unescaped user input in its output, allowing an attacker to craft a URL that, when visited by another user, will execute malicious scripts in the user's browser under the domain of the application.

@@ -34,10 +34,9 @@ A vulnerability that allows an attacker to circumvent the authentication process
 
 * Medium: 
 > * Original Code: ENTERIMAGEHERE
-> > * Explanation: This code checks if the current user is not an admin and, if so, returns an HTTP 403 Forbidden response. It's a basic form of role validation that prevents non-admin users from accessing certain functionalities.
-> > * Improvement: The introduction of this check prevents non-admin users from accessing from accessing the page. 
-> > * Alternative Code: ENTERIMAGEHERE
-> > * Explanation: This alternative is also insecure because session variables can be manipulated if the application is vulnerable to session fixation or hijacking.
+> * Explanation: This code checks if the current user is not an admin and, if so, returns an HTTP 403 Forbidden response. It's a basic form of role validation that prevents non-admin users from accessing certain functionalities. The introduction of this check prevents non-admin users from accessing from accessing the page. 
+> * Alternative Code: ENTERIMAGEHERE
+> * Explanation: This alternative is also insecure because session variables can be manipulated if the application is vulnerable to session fixation or hijacking.
 
 * High: No changes made from Medium
 

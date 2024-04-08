@@ -48,22 +48,31 @@ A type of attack that systematically checks all possible passwords or keys until
 * Low: 
 > * Original Code: ENTERIMAGEHERE
 > * Explanation: Uses insecure MD5 hashing for passwords. No mechanism to prevent brute force attacks.
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: Uses insecure sha1 hashing with no rate limiting.
 
 * Medium:
 > * Original Code: ENTERIMAGEHERE
 > * Explanation: Introduces a delay (sleep(2);) on failed login attempts to slow down brute force attacks but remains limited in effectiveness.
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: Implements a client-side delay with JavaScript, which can be easily bypassed by attackers.
+
 
 * High: 
-> * Original Code: 
-> * Explanation:
-> * Alternate Code: 
+> * Original Code: ENTERIMAGEHERE
+> * Explanation: Implements a randomized delay on failed logins to further deter brute force attempts, adding unpredictability to the delay mechanism.
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: Adds a CAPTCHA after a few failed login attempts. While CAPTCHAs can slow down automated brute force attacks, they don't prevent targeted attempts and can be bypassed with advanced CAPTCHA-solving services.
 
 * Impossible:
-> * Original Code: 
-> * Explanation:
-> * Alternate Code: 
+> * Original Code: ENTERIMAGEHERE
+> * Explanation: Incorporates an account lockout mechanism, significantly increasing the difficulty of performing a successful brute force attack by locking the account after a defined number of failed attempts.
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: Uses a simplistic implementation of time-based one-time passwords (TOTP) without considering user experience or backup codes, which could lock legitimate users out if not properly set up.
 
 ***
 
@@ -71,24 +80,32 @@ A type of attack that systematically checks all possible passwords or keys until
 A security vulnerability that allows an attacker to execute arbitrary commands on the host operating system via a vulnerable application. This usually occurs when an application passes unsafe user-supplied data (forms, cookies, HTTP headers, etc.) to a system shell.
 
 * Low:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 * Medium:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 * High:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 * Impossible:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 ***
 
@@ -96,24 +113,32 @@ A security vulnerability that allows an attacker to execute arbitrary commands o
 A technique used to evade the protections provided by Content Security Policy (CSP), which is designed to prevent various types of attacks, including Cross-Site Scripting (XSS) and data injection attacks.
 
 * Low:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 * Medium:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 * High:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 * Impossible:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 ***
 
@@ -121,24 +146,32 @@ A technique used to evade the protections provided by Content Security Policy (C
 An attack that forces an end user to execute unwanted actions on a web application in which they're currently authenticated. CSRF exploits the trust a web application has in the user's browser.
 
 * Low:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 * Medium:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 * High:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 * Impossible:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 ***
 
@@ -146,24 +179,32 @@ An attack that forces an end user to execute unwanted actions on a web applicati
 A vulnerability that occurs when a script includes files without properly sanitizing the input. This can lead to Local File Inclusion (LFI) or Remote File Inclusion (RFI), allowing attackers to execute arbitrary PHP code or include malicious files.
 
 * Low:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code:
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 * Medium:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 * High:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 * Impossible:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation:  
 
 ***
 
@@ -171,49 +212,64 @@ A vulnerability that occurs when a script includes files without properly saniti
 When a web application allows the uploading of files without properly validating their size, type, or content. This can lead to the execution of malicious scripts or code on the server or other users' browsers.
 
 * Low:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 * Medium:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 * High:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation:  
 
 * Impossible:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
-
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 ***
 
 **Insecure CAPTCHA**
 A flaw in the CAPTCHA implementation that makes it easier for automated bots to bypass the CAPTCHA verification, leading to spam, automated registrations, or brute force attacks.
 
 * Low:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation:  
 
 * Medium:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 * High:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 * Impossible:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 ***
 
@@ -221,24 +277,32 @@ A flaw in the CAPTCHA implementation that makes it easier for automated bots to 
 Refers to vulnerabilities within JavaScript code or its environment. While not a vulnerability in itself, insecure JavaScript practices can lead to a range of issues, including Cross-Site Scripting (XSS), sensitive data exposure, and client-side logic manipulation.
 
 * Low:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 * Medium:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 * High:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 * Impossible:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 ***
 
@@ -246,24 +310,32 @@ Refers to vulnerabilities within JavaScript code or its environment. While not a
 A vulnerability where an application accepts untrusted input that could cause the web application to redirect the request to a URL contained within untrusted input. This can lead to phishing attacks or the redirection to malicious sites.
 
 * Low:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 * Medium:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 * High:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 * Impossible:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 ***
 
@@ -271,24 +343,32 @@ A vulnerability where an application accepts untrusted input that could cause th
 A code injection technique that might destroy your database. It is one of the most common web hacking techniques. It can allow attackers to spoof identity, tamper with existing data, cause repudiation issues such as voiding transactions or changing balances, allow the complete disclosure of all data on the system, destroy the data or make it otherwise unavailable, and become administrators of the database server.
 
 * Low:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 * Medium:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 * High:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation:  
 
 * Impossible:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation:  
 
 ***
 
@@ -296,24 +376,32 @@ A code injection technique that might destroy your database. It is one of the mo
 A type of SQL Injection attack that asks the database true or false questions and determines the answer based on the application's response. This attack is used when the attacker is unable to see the result of an attack directly.
 
 * Low:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 * Medium:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 * High:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 * Impossible:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 ***
 
@@ -321,24 +409,32 @@ A type of SQL Injection attack that asks the database true or false questions an
 A vulnerability where session IDs are not generated using a secure enough mechanism, making them predictable or easily guessable. This can lead to session hijacking attacks.
 
 * Low:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 * Medium:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 * High:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 * Impossible:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 ***
 
@@ -346,24 +442,32 @@ A vulnerability where session IDs are not generated using a secure enough mechan
 A type of XSS where the attack payload is executed as a result of modifying the DOM "environment" in the victim’s browser used by the original client-side script, so that the client-side code runs in an "unexpected" manner. That is, the page itself (the HTTP response that is) does not change, but the client-side code contained in the page executes differently due to the malicious modifications that have occurred in the DOM environment.
 
 * Low:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code:
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 * Medium:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code:
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 * High:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code:
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 * Impossible:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code:
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 ***
 
@@ -371,24 +475,32 @@ A type of XSS where the attack payload is executed as a result of modifying the 
 A vulnerability that occurs when an application includes some unescaped user input in its output, allowing an attacker to craft a URL that, when visited by another user, will execute malicious scripts in the user's browser under the domain of the application.
 
 * Low:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 * Medium:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 * High:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 * Impossible:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 ***
 
@@ -397,24 +509,32 @@ A vulnerability that occurs when an application includes some unescaped user inp
 Occurs when a web application gathers input from a user which might be malicious, then stores that input in a data store for later use. The input is then displayed to users in a web page without being checked for malicious content.
 
 * Low:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 * Medium:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 * High:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 * Impossible:
-> * Original Code: 
+> * Original Code: ENTERIMAGEHERE
 > * Explanation:
-> * Alternate Code: 
+>
+> * Alternate Code: ENTERIMAGEHERE
+> * Explanation: 
 
 
 

@@ -33,7 +33,7 @@ A vulnerability that allows an attacker to circumvent the authentication process
 * Medium: 
 > * Original Code: ![auth_bypass_med](https://github.com/Jordan-Scott-1/dvwa_report/assets/97629044/2b5f901d-95af-4fa6-81bb-88de44add4e8)
 > * Explanation: This code checks if the current user is not an admin and, if so, returns an HTTP 403 Forbidden response. It's a basic form of role validation that prevents non-admin users from accessing certain functionalities. The introduction of this check prevents non-admin users from accessing from accessing the page. 
-> * Alternative Code: ENTERIMAGEHERE
+> * Alternative Code: ![auth_bypass_med_alt](https://github.com/Jordan-Scott-1/dvwa_report/assets/97629044/b7efe62c-5e3f-46a4-bde0-3e3a8b4eeef0)
 > * Explanation: This alternative is also insecure because session variables can be manipulated if the application is vulnerable to session fixation or hijacking.
 
 * High: No changes made from Medium

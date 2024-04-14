@@ -46,32 +46,32 @@ A vulnerability that allows an attacker to circumvent the authentication process
 A type of attack that systematically checks all possible passwords or keys until the correct one is found. This vulnerability occurs when an application does not implement rate limiting or account lockout mechanisms after several failed authentication attempts.
 
 * Low: 
-> * Original Code: ENTERIMAGEHERE
+> * Original Code: ![brute_low](https://github.com/Jordan-Scott-1/dvwa_report/assets/97629044/f7a64715-0d80-4714-aba2-62521bb902e5)
 > * Explanation: Uses insecure MD5 hashing for passwords. No mechanism to prevent brute force attacks.
 >
-> * Alternate Code: ENTERIMAGEHERE
+> * Alternate Code: ![brute_low_alt](https://github.com/Jordan-Scott-1/dvwa_report/assets/97629044/ed76c7fa-ae38-438c-8efb-f3f5f8966e60)
 > * Explanation: Uses insecure sha1 hashing with no rate limiting.
 
 * Medium:
-> * Original Code: ENTERIMAGEHERE
+> * Original Code: ![brute_med](https://github.com/Jordan-Scott-1/dvwa_report/assets/97629044/eded537d-1c51-44b6-8055-2c7584d47dee)
 > * Explanation: Introduces a delay (sleep(2);) on failed login attempts to slow down brute force attacks but remains limited in effectiveness.
 >
-> * Alternate Code: ENTERIMAGEHERE
+> * Alternate Code: ![brute_med_alt](https://github.com/Jordan-Scott-1/dvwa_report/assets/97629044/50833a91-4614-4ecc-a9b5-0ab20d290492)
 > * Explanation: Implements a client-side delay with JavaScript, which can be easily bypassed by attackers.
 
 
 * High: 
-> * Original Code: ENTERIMAGEHERE
+> * Original Code: ![brute_high](https://github.com/Jordan-Scott-1/dvwa_report/assets/97629044/a62a73eb-5dbe-4668-bfcb-87d9db9f363f)
 > * Explanation: Implements a randomized delay on failed logins to further deter brute force attempts, adding unpredictability to the delay mechanism.
 >
-> * Alternate Code: ENTERIMAGEHERE
+> * Alternate Code: ![brute_high_alt](https://github.com/Jordan-Scott-1/dvwa_report/assets/97629044/08026acd-72ed-4aa7-b070-3b63a64b3cbb)
 > * Explanation: Adds a CAPTCHA after a few failed login attempts. While CAPTCHAs can slow down automated brute force attacks, they don't prevent targeted attempts and can be bypassed with advanced CAPTCHA-solving services.
 
 * Impossible:
-> * Original Code: ENTERIMAGEHERE
+> * Original Code: ![brute_imp](https://github.com/Jordan-Scott-1/dvwa_report/assets/97629044/7518fa57-93cc-4d52-b6e9-1fb4a9e91b40)
 > * Explanation: Incorporates an account lockout mechanism, significantly increasing the difficulty of performing a successful brute force attack by locking the account after a defined number of failed attempts.
 >
-> * Alternate Code: ENTERIMAGEHERE
+> * Alternate Code: ![brute_imp_alt](https://github.com/Jordan-Scott-1/dvwa_report/assets/97629044/eb91a77c-c52c-4aa2-a8f1-bb0627ade649)
 > * Explanation: Uses a simplistic implementation of time-based one-time passwords (TOTP) without considering user experience or backup codes, which could lock legitimate users out if not properly set up.
 
 ***

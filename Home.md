@@ -78,6 +78,24 @@ High
 Explanation - Includes a user's session variable in the SQL query without any form of sanitization or preparation. Even if session variables are considered to be safer than GET or POST variables, they can still be manipulated under certain conditions. 
 Alternate 
 ![Screenshot 2024-04-16 223339](https://github.com/Jordan-Scott-1/dvwa_report/assets/147738488/8635fd09-00a3-4a0b-b8ce-8c87cfc86981)
-Explanation - The bind_param (for MySQL) or bindValue (for SQLite) function is then used to safely include the user data in the query. The data type of the bound parameter is explicitly set to an integer, adding an additional layer of security. The result is retrieved securely, without risk of SQL injection, because the data has been parameterized. The user input cannot interfere with the query structure.
+Explanation - The bind_param (for MySQL) or bindValue (for SQLite) function is used to safely include the user data in the query. The data type of the bound parameter is explicitly set to an integer, adding an additional layer of security. The result is retrieved securely, without risk of SQL injection, because the data has been parameterized. The user input cannot interfere with the query structure.
 Impossible is the same as high scan 
-
+SQL Injection Blind - A type of SQL Injection attack where the attacker does not see the results of the injected query directly from the web application. Unlike traditional SQL injection attacks, where the database errors or direct output from the database are visible, blind SQL injection exploits are more subtle and challenging to detect and execute.
+Low 
+Original
+![Screenshot 2024-04-18 100323](https://github.com/Jordan-Scott-1/dvwa_report/assets/147738488/e15ec134-1807-47a2-aed4-687489bf70e9)
+![Screenshot 2024-04-18 100358](https://github.com/Jordan-Scott-1/dvwa_report/assets/147738488/15001c69-85f0-4cfb-bf89-5197a01ceef7)
+Example - The code snippets contain a SQL query that includes a direct insertion of a variable ($id) into the SQL statement. This practice can make the code vulnerable to SQL injection attacks, including blind SQL injection, because an attacker might be able to manipulate the id parameter to execute arbitrary SQL code.
+Alternate 
+![Screenshot 2024-04-18 102221](https://github.com/Jordan-Scott-1/dvwa_report/assets/147738488/4a7f8157-841b-44ee-842e-57921b1b0991)
+Explanation - By using parameterized queries, the database engine treats the input as a literal value rather than part of the SQL to be executed. This prevents attackers from being able to alter the structure of the SQL query.\
+Medium 
+Original 
+![Screenshot 2024-04-18 102522](https://github.com/Jordan-Scott-1/dvwa_report/assets/147738488/e119aafb-1836-475d-806f-ed05484d6cc3)
+![Screenshot 2024-04-18 102537](https://github.com/Jordan-Scott-1/dvwa_report/assets/147738488/93869d72-53ae-483b-9044-1914dbdc905c)
+Explanation - the script is attempting to safeguard against SQL injection by using the mysqli_real_escape_string function. However, while this function can help prevent some types of SQL injection, it is not foolproof.
+Alternate 
+![Screenshot 2024-04-18 103028](https://github.com/Jordan-Scott-1/dvwa_report/assets/147738488/11d532ec-4b48-4292-ae82-600014847607)
+Explanation - Uses parameterized queries with prepared statements, which is the industry-standard method for preventing SQL injection.
+High 
+Original 

@@ -99,3 +99,6 @@ Alternate
 Explanation - Uses parameterized queries with prepared statements, which is the industry-standard method for preventing SQL injection.
 High 
 Original 
+![Screenshot 2024-04-18 121258](https://github.com/Jordan-Scott-1/dvwa_report/assets/147738488/8215adb2-26e1-4df3-add1-da31717db76e)
+![Screenshot 2024-04-18 121458](https://github.com/Jordan-Scott-1/dvwa_report/assets/147738488/c604d28b-f4e8-4fac-b47c-e4a68575f887)
+Explanation - 

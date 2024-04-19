@@ -101,4 +101,17 @@ High
 Original 
 ![Screenshot 2024-04-18 121258](https://github.com/Jordan-Scott-1/dvwa_report/assets/147738488/8215adb2-26e1-4df3-add1-da31717db76e)
 ![Screenshot 2024-04-18 121458](https://github.com/Jordan-Scott-1/dvwa_report/assets/147738488/c604d28b-f4e8-4fac-b47c-e4a68575f887)
-Explanation - 
+Explanation - The placeholder 'sid' should be replaced with a bound parameter and prepared statements should be used to prevent SQL injection.  The use of @ to suppress errors is not a good practice as it can make debugging difficult by hiding errors that should be addressed.
+Alternate 
+![Screenshot 2024-04-19 142549](https://github.com/Jordan-Scott-1/dvwa_report/assets/147738488/08cc5a19-f7d4-4c08-bd13-db238608b1f7)
+![Screenshot 2024-04-19 142604](https://github.com/Jordan-Scott-1/dvwa_report/assets/147738488/6ea3aac3-5483-4dd2-b16b-4b410273fbd1)
+Explanation - The ? in the SQL statement is a placeholder for the user ID which we bind to the statement using 'bind_param'. The use of the @ operator to suppress errors is removed. Error suppression can hide critical problems that should be fixed during development.
+Impossible 
+Original 
+![Screenshot 2024-04-19 142959](https://github.com/Jordan-Scott-1/dvwa_report/assets/147738488/cc8e0d7b-300e-42f7-9c8f-8579552c8776)
+![Screenshot 2024-04-19 143151](https://github.com/Jordan-Scott-1/dvwa_report/assets/147738488/4ebad11c-23e5-41dd-b009-d06f2b6e7f71)
+Explanation -  The code concatenates a message to a variable $html but does not echo or output it, so the user does not get any feedback unless further down the script $html is actually used.
+Alternate 
+![Screenshot 2024-04-19 144449](https://github.com/Jordan-Scott-1/dvwa_report/assets/147738488/eeedf2db-b74e-4175-826c-796cb3bc8568)
+![Screenshot 2024-04-19 144612](https://github.com/Jordan-Scott-1/dvwa_report/assets/147738488/d61af94f-c903-424d-809f-1d0abbdf1637)
+Explanation - The die() function is used for immediate feedback when there's a CSRF token mismatch or an invalid user ID, which should be replaced with proper error handling in a production environment. The code now directly outputs the result to the browser using echo instead of appending to $html.

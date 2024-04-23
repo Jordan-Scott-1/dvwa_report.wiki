@@ -146,32 +146,20 @@ A technique used to evade the protections provided by Content Security Policy (C
 An attack that forces an end user to execute unwanted actions on a web application in which they're currently authenticated. CSRF exploits the trust a web application has in the user's browser.
 
 * Low:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
+> * Original Code: <img width="567" alt="csrf_low" src="https://github.com/Jordan-Scott-1/dvwa_report/assets/97629044/de7e3dea-43e0-46bc-88e5-7cd0e09582f6">
+> * Explanation: At the low security level, the code directly processes the password change request without any CSRF protection, making it vulnerable to CSRF attacks. There is no CSRF token check or any other form of verification to ensure that the request originated from the user’s own actions.
 
 * Medium:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
+> * Original Code: <img width="567" alt="csrf_med" src="https://github.com/Jordan-Scott-1/dvwa_report/assets/97629044/f9c0a471-3930-4efc-849f-17593e2ac78b">
+> * Explanation: The medium level introduces a check against the HTTP referer to mitigate CSRF, but this is still not robust because referer headers can be spoofed. The lack of a secure CSRF token means that the protection is incomplete.
 
 * High:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
+> * Original Code: <img width="547" alt="csrf_high" src="https://github.com/Jordan-Scott-1/dvwa_report/assets/97629044/67e2798f-d2db-4c5b-9afe-a4c997955488">
+> * Explanation: The high security level correctly implements CSRF tokens, checking a token passed with the request against one stored in the session. This effectively mitigates CSRF by ensuring that requests are authenticated and authorized explicitly with tokens that are difficult to forge.
 
 * Impossible:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
+> * Original Code: <img width="534" alt="csrf_imp" src="https://github.com/Jordan-Scott-1/dvwa_report/assets/97629044/81092d70-5e2e-4c5b-b369-afbb5b9135c4">
+> * Explanation: The impossible level enforces the use of CSRF tokens strictly, ensuring every critical request, like changing passwords, is accompanied by a valid CSRF token. This level also introduces checks against the current password, adding a layer of security that prevents unauthorized changes even if a CSRF attack was successful.
 
 ***
 

@@ -261,7 +261,7 @@ A flaw in the CAPTCHA implementation that makes it easier for automated bots to 
 
 ***
 
-**JavaScript**
+**SQL Injection**
 Refers to vulnerabilities within JavaScript code or its environment. While not a vulnerability in itself, insecure JavaScript practices can lead to a range of issues, including Cross-Site Scripting (XSS), sensitive data exposure, and client-side logic manipulation.
 
 * Low:
@@ -313,39 +313,6 @@ A vulnerability where an application accepts untrusted input that could cause th
 >
 > * Alternate Code: ENTERIMAGEHERE
 > * Explanation: 
-
-***
-
-**SQL Injection**
-A code injection technique that might destroy your database. It is one of the most common web hacking techniques. It can allow attackers to spoof identity, tamper with existing data, cause repudiation issues such as voiding transactions or changing balances, allow the complete disclosure of all data on the system, destroy the data or make it otherwise unavailable, and become administrators of the database server.
-
-* Low:
-> * Original Code: 
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
-
-* Medium:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
-
-* High:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation:  
-
-* Impossible:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation:  
 
 ***
 

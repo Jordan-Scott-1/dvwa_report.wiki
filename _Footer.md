@@ -76,39 +76,6 @@ A type of attack that systematically checks all possible passwords or keys until
 
 ***
 
-**Command Injection**
-A security vulnerability that allows an attacker to execute arbitrary commands on the host operating system via a vulnerable application. This usually occurs when an application passes unsafe user-supplied data (forms, cookies, HTTP headers, etc.) to a system shell.
-
-* Low:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
-
-* Medium:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
-
-* High:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
-
-* Impossible:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
-
-***
-
 **CSP Bypass**
 A technique used to evade the protections provided by Content Security Policy (CSP), which is designed to prevent various types of attacks, including Cross-Site Scripting (XSS) and data injection attacks.
 
@@ -266,20 +233,24 @@ Refers to vulnerabilities within JavaScript code or its environment. While not a
 
 * Low:
 > * Original Code: <img width="559" alt="sqli_low" src="https://github.com/Jordan-Scott-1/dvwa_report/assets/97629044/6a740004-7cc1-444f-9c19-3abc37c157a2">
-> * Explanation:
+> * This snippet directly takes user input from the id request parameter and interpolates it into an SQL query. This query is then executed to fetch user data from the database.
+> * The lack of input validation or sanitization allows an attacker to manipulate the id parameter to inject malicious SQL code. For example, an attacker could provide an id value that alters the query to leak database information or manipulate data, leading to a full compromise of database integrity.
 
 * Medium:
 > * Original Code: <img width="558" alt="sqli_med" src="https://github.com/Jordan-Scott-1/dvwa_report/assets/97629044/31e5631e-d677-408e-baed-8d659caefe68">
-> * Explanation:
+> * The code now includes a step to escape special characters in the id variable using mysqli_real_escape_string before inserting it into the SQL query. This is intended to prevent special SQL characters from altering the query's structure.
+> * While this method helps prevent some forms of SQL Injection by escaping potentially dangerous characters, it is not foolproof. The proper approach to completely mitigate SQL Injection vulnerabilities is the use of prepared statements, which ensure that user inputs cannot interfere with the query structure.
 
 
 * High:
 > * Original Code: <img width="562" alt="sqli_high" src="https://github.com/Jordan-Scott-1/dvwa_report/assets/97629044/8319699d-cf8a-4dfe-9c2b-3a16ac604186">
-> * Explanation:
+> * The high security level script retrieves the user ID from session data, which is presumed safe since it's not directly supplied by user input via request parameters at this level. This mitigates some common attack vectors where user input is manipulated.
+> * Although using session data can reduce the risk of SQL Injection by not directly exposing parameters to user manipulation, the ultimate protection against SQL Injection—using prepared statements—is still not applied. The query directly includes a variable ($id) in its SQL string, which could be vulnerable if session data were somehow compromised or mishandled.
 
 * Impossible:
 > * Original Code: <img width="564" alt="sqli_imp" src="https://github.com/Jordan-Scott-1/dvwa_report/assets/97629044/53252252-e5e6-4a21-b4f0-2843afed5546">
-> * Explanation:
+> * This code first ensures that the input is numeric, converting it to an integer. It then prepares an SQL statement using placeholders for inputs, which is the safest way to handle SQL queries. The input parameter ($id) is securely bound to the query, ensuring that it is treated purely as data, not executable code.
+> * By using prepared statements, this code ensures that the SQL execution environment treats user inputs as literals rather than executable parts of the SQL statement, effectively nullifying SQL Injection attacks.
 
 ***
 
@@ -320,32 +291,20 @@ A vulnerability where an application accepts untrusted input that could cause th
 A type of SQL Injection attack that asks the database true or false questions and determines the answer based on the application's response. This attack is used when the attacker is unable to see the result of an attack directly.
 
 * Low:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
+> * Original Code: ![blind_low](https://github.com/Jordan-Scott-1/dvwa_report/assets/97629044/776c0695-1efb-40fd-8aff-8f44ffd84050)
+> * The SQL query directly incorporates user input from the id parameter without any sanitization or validation. This approach is vulnerable to Blind SQL Injection because an attacker can manipulate the id input to probe the database structure and behavior indirectly, even if they don't see data directly.
 
 * Medium:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
+> * Original Code: ![blind_med](https://github.com/Jordan-Scott-1/dvwa_report/assets/97629044/75211405-0300-4712-9757-bbcf4f087659)
+> * The input is sanitized using mysqli_real_escape_string which escapes special characters. However, this only partially mitigates SQL Injection risks because more sophisticated SQLi techniques might still exploit logical flaws.
 
 * High:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
+> * Original Code: ![blind_high](https://github.com/Jordan-Scott-1/dvwa_report/assets/97629044/db10bfd4-8933-4c94-b013-4cba00c796a0)
+> * The code at the high level attempts to introduce a delay (sleep) randomly, which can be used by attackers to confirm or deny hypotheses about the database (a technique used in time-based Blind SQL Injection).
 
 * Impossible:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
+> * Original Code: ![blind_imp](https://github.com/Jordan-Scott-1/dvwa_report/assets/97629044/123787a5-dc54-42b6-855e-97f23ad902b0)
+> * Uses parameterized queries (prepared statements), which are immune to SQL Injection, including Blind SQLi. This level ensures that user input cannot alter the query structure as input is treated purely as data.
 
 ***
 

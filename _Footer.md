@@ -265,32 +265,21 @@ A flaw in the CAPTCHA implementation that makes it easier for automated bots to 
 Refers to vulnerabilities within JavaScript code or its environment. While not a vulnerability in itself, insecure JavaScript practices can lead to a range of issues, including Cross-Site Scripting (XSS), sensitive data exposure, and client-side logic manipulation.
 
 * Low:
-> * Original Code: ENTERIMAGEHERE
+> * Original Code: <img width="559" alt="sqli_low" src="https://github.com/Jordan-Scott-1/dvwa_report/assets/97629044/6a740004-7cc1-444f-9c19-3abc37c157a2">
 > * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
 
 * Medium:
-> * Original Code: ENTERIMAGEHERE
+> * Original Code: <img width="558" alt="sqli_med" src="https://github.com/Jordan-Scott-1/dvwa_report/assets/97629044/31e5631e-d677-408e-baed-8d659caefe68">
 > * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
+
 
 * High:
-> * Original Code: ENTERIMAGEHERE
+> * Original Code: <img width="562" alt="sqli_high" src="https://github.com/Jordan-Scott-1/dvwa_report/assets/97629044/8319699d-cf8a-4dfe-9c2b-3a16ac604186">
 > * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
 
 * Impossible:
-> * Original Code: ENTERIMAGEHERE
+> * Original Code: <img width="564" alt="sqli_imp" src="https://github.com/Jordan-Scott-1/dvwa_report/assets/97629044/53252252-e5e6-4a21-b4f0-2843afed5546">
 > * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
 
 ***
 
@@ -331,7 +320,7 @@ A vulnerability where an application accepts untrusted input that could cause th
 A code injection technique that might destroy your database. It is one of the most common web hacking techniques. It can allow attackers to spoof identity, tamper with existing data, cause repudiation issues such as voiding transactions or changing balances, allow the complete disclosure of all data on the system, destroy the data or make it otherwise unavailable, and become administrators of the database server.
 
 * Low:
-> * Original Code: ENTERIMAGEHERE
+> * Original Code: 
 > * Explanation:
 >
 > * Alternate Code: ENTERIMAGEHERE

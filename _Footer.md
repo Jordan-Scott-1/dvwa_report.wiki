@@ -86,6 +86,8 @@ up all irrelevant flags towards the application):
 generate report and then save the scan report html page 
 49. Repeat scans at different DVWA security levels (see steps: 34-39)
 
+***
+
 **File Upload**
 
 Low: Purely relies on trust, contents of file are not checked. 

@@ -103,6 +103,7 @@ Impossible: Will do all the above as well as strip any non-image code from the f
 ***
 
 **Weak Session IDs**
+a session identifier that is poorly generated, making it vulnerable to security threats such as session hijacking or session fixation. Session IDs are critical for maintaining the state and the identity of a user across multiple requests in stateless HTTP protocols. 
 	
 Low: The ID is easy to predict and likely doesn’t change                                 
 ![image_2024-04-06_140059474](https://github.com/Jordan-Scott-1/dvwa_report/assets/84673700/a2b0fd77-a8fc-4fc1-92dc-f26ec9588f16)

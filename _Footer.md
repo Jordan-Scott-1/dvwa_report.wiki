@@ -1,4 +1,91 @@
-Upload:
+DVWA Setup for Windows 11 (Private Network) 
+1. Open OWASP ZAP application 
+2. Tools>Options>Network>Local Servers/Proxies 
+3. Ensure main proxy address is port 8080 (Note: this port must be different than 
+XAMPP’s Apache) 
+4. Tools>Options>Network>Server Certificates 
+5. Save certificate  
+1. Open Firefox 
+2. Settings 
+3. Search: Certificates 
+4. View Certificate 
+5. Click on Authorities tab 
+6. Import your zap_root_ca.cer 
+7. You will be prompted with:  
+8. Check both boxes and select OK 
+9. Settings>Network Settings  
+10. Manual Proxy Configuration: Yes 
+11. Http Proxy: localhost, Port: 8080 
+12. Also use this proxy for HTTPS: Yes 
+13. Navigate to https://localhost/DVWA 
+14. Select accept risk and proceed 
+15. Https is now enabled for DVWA 
+Optional:  
+1. Go to System>Settings>Network and Internet>Proxy>Manual Proxy Server>Set Up 
+2. Use a proxy Server: On 
+3. Proxy IP address: localhost, Port: 8080 
+4. Click Save (all Port traffic will be tracked by OWASP Zap now)  
+a. Note: Make sure to turn off the manual proxy when you are done scanning 
+with ZAP, Otherwise, most browsers will not allow you to navigate outside of 
+localhost 
+1. Go to Zap  
+2. Tools>Authentication Tester 
+3. Enter login information: 
+4. Select the browser that you set up your manual proxy with 
+5. Click Test 
+6. Status should say “Passed” 
+7. Go to left side of app 
+8. Double click on Authentication Test 
+9. Go to Exclude from context 
+10. Click add 
+11. Enter the following URLs one at a time:  
+12. Just to be safe click on export and save 
+13. Click Ok 
+14. Double check steps 7,8 (if exclusions are not there, import the file saved from step 
+11) 
+15. Scroll up to “exclude from spider”, import your excluded URLs, do the same for 
+Exclude from scanner” and “exclude from proxy. This will ensure that the active and 
+spider scans won’t accidentally harm DVWA 
+16. Right Click on Authentication Test 
+17. Select Spider  
+18. Start Scan 
+19. Wait for Scan to complete (The traditional and ajax spiders will map out DVWA's 
+layout in order to make the credentialed scan more comprehensive) 
+20. Right click on Authentication Test 
+21. This time, Select Ajax spider 
+22. Start scan 
+23. Under sites, you will notice that there are numerous URLs. Using control and click 
+select ALL of the websites that are NOT a part of localhost or it’s subfolders 
+24. Right click on the selected sites go to Exclude from>Spider 
+25. Right click again on the selected sites go to Exclude from>Scanner 
+26. Right click one more time on the selected sites go to Exclude from>Proxy: 
+27. Right click on Authentication Test 
+28. Select Ajax Spider 
+29. Put in the information:  
+30. Click Start Scan 
+31. Once scan is complete, click on Alerts click the delete all alerts icon (This will clean 
+up all irrelevant flags towards the application): 
+32. Click OK 
+33. Double click on Authentication Test  
+34. Go to include in Context 
+35. Highlight the localhost URL and click modify 
+36. Enter the URL: “https//localhost/DVWA/.*” (yes include the period and wildcard) 
+37. Right-Click on Authentication Test Under Contexts 
+38. Select Active Scan  
+39. For User Select Admin 
+40. Go to File Explorer> C:\xampp\htdocs\DVWA\config 
+41. Open “config.inc.php” in VS or VSCODE 
+42. Scroll to line 33 and set the security level to the desired level: 
+43. Save changes 
+44. Reset Apache and Mysql in XAMPP 
+45. Go back to ZAP (ensure Recurse and Show advanced options are checked) 
+46. Click Input vectors tab and enable your desired injectable targets 
+47. Click Policy tab to adjust the strength of Alert and Attack Thresholds: 
+48. Once scan is finished click on Report tab at top of application and then click 
+generate report and then save the scan report html page 
+49. Repeat scans at different DVWA security levels (see steps: 34-39)
+
+** Upload **
 
 Low: Purely relies on trust, contents of file are not checked. 
 ![image_2024-04-06_135431802](https://github.com/Jordan-Scott-1/dvwa_report/assets/84673700/e0988480-3052-4832-a540-0d417ce9d858)
@@ -10,8 +97,9 @@ High: Will resize the image as well as check the file type.
 ![image_2024-04-06_135821050](https://github.com/Jordan-Scott-1/dvwa_report/assets/84673700/86a41979-d48b-478e-a1fa-bb3d52ff2540)
 
 Impossible: Will do all the above as well as strip any non-image code from the file
+***
 
-Weak_id:
+** Weak_id: **
 	
 Low: The ID is easy to predict and likely doesn’t change                                 
 ![image_2024-04-06_140059474](https://github.com/Jordan-Scott-1/dvwa_report/assets/84673700/a2b0fd77-a8fc-4fc1-92dc-f26ec9588f16)
@@ -24,6 +112,8 @@ High: Extra flags of protection on the ID, and value's are more random
 
 Impossible: ID is tied to the domain on top of randomization, adding further protection.
 ![image_2024-04-06_141418090](https://github.com/Jordan-Scott-1/dvwa_report/assets/84673700/a41851f3-64ba-4f37-8f6b-5ce06cf30b4d)
+
+***
 
 **Auth Bypass (Authentication Bypass)**
 A vulnerability that allows an attacker to circumvent the authentication process of a web application or system, gaining unauthorized access to functionalities or data that are supposed to be restricted. This can occur due to flaws in the logic used to validate user credentials or session management.
@@ -73,39 +163,6 @@ A type of attack that systematically checks all possible passwords or keys until
 >
 > * Alternate Code: ![brute_imp_alt](https://github.com/Jordan-Scott-1/dvwa_report/assets/97629044/eb91a77c-c52c-4aa2-a8f1-bb0627ade649)
 > * Explanation: Uses a simplistic implementation of time-based one-time passwords (TOTP) without considering user experience or backup codes, which could lock legitimate users out if not properly set up.
-
-***
-
-**CSP Bypass**
-A technique used to evade the protections provided by Content Security Policy (CSP), which is designed to prevent various types of attacks, including Cross-Site Scripting (XSS) and data injection attacks.
-
-* Low:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
-
-* Medium:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
-
-* High:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
-
-* Impossible:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
 
 ***
 

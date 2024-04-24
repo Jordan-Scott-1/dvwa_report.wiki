@@ -86,7 +86,7 @@ up all irrelevant flags towards the application):
 generate report and then save the scan report html page 
 49. Repeat scans at different DVWA security levels (see steps: 34-39)
 
-**File Upload **
+**File Upload**
 
 Low: Purely relies on trust, contents of file are not checked. 
 ![image_2024-04-06_135431802](https://github.com/Jordan-Scott-1/dvwa_report/assets/84673700/e0988480-3052-4832-a540-0d417ce9d858)
@@ -100,7 +100,7 @@ High: Will resize the image as well as check the file type.
 Impossible: Will do all the above as well as strip any non-image code from the file
 ***
 
-**Weak Session IDs: **
+**Weak Session IDs**
 	
 Low: The ID is easy to predict and likely doesn’t change                                 
 ![image_2024-04-06_140059474](https://github.com/Jordan-Scott-1/dvwa_report/assets/84673700/a2b0fd77-a8fc-4fc1-92dc-f26ec9588f16)

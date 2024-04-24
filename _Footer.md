@@ -1,4 +1,5 @@
-**DVWA Setup for Windows 11 (Private Network) **
+**DVWA Setup for Windows 11 (Private Network)**
+
 1. Open OWASP ZAP application 
 2. Tools>Options>Network>Local Servers/Proxies 
 3. Ensure main proxy address is port 8080 (Note: this port must be different than 

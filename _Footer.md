@@ -85,7 +85,7 @@ up all irrelevant flags towards the application):
 generate report and then save the scan report html page 
 49. Repeat scans at different DVWA security levels (see steps: 34-39)
 
-**Upload **
+**File Upload **
 
 Low: Purely relies on trust, contents of file are not checked. 
 ![image_2024-04-06_135431802](https://github.com/Jordan-Scott-1/dvwa_report/assets/84673700/e0988480-3052-4832-a540-0d417ce9d858)
@@ -99,7 +99,7 @@ High: Will resize the image as well as check the file type.
 Impossible: Will do all the above as well as strip any non-image code from the file
 ***
 
-**Weak_id: **
+**Weak Session IDs: **
 	
 Low: The ID is easy to predict and likely doesn’t change                                 
 ![image_2024-04-06_140059474](https://github.com/Jordan-Scott-1/dvwa_report/assets/84673700/a2b0fd77-a8fc-4fc1-92dc-f26ec9588f16)
@@ -187,104 +187,6 @@ An attack that forces an end user to execute unwanted actions on a web applicati
 
 ***
 
-**File Inclusion**
-A vulnerability that occurs when a script includes files without properly sanitizing the input. This can lead to Local File Inclusion (LFI) or Remote File Inclusion (RFI), allowing attackers to execute arbitrary PHP code or include malicious files.
-
-* Low:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
-
-* Medium:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
-
-* High:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
-
-* Impossible:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation:  
-
-***
-
-**File Upload**
-When a web application allows the uploading of files without properly validating their size, type, or content. This can lead to the execution of malicious scripts or code on the server or other users' browsers.
-
-* Low:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
-
-* Medium:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
-
-* High:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation:  
-
-* Impossible:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
-***
-
-**Insecure CAPTCHA**
-A flaw in the CAPTCHA implementation that makes it easier for automated bots to bypass the CAPTCHA verification, leading to spam, automated registrations, or brute force attacks.
-
-* Low:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation:  
-
-* Medium:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
-
-* High:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
-
-* Impossible:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
-
-***
-
 **SQL Injection**
 Refers to vulnerabilities within JavaScript code or its environment. While not a vulnerability in itself, insecure JavaScript practices can lead to a range of issues, including Cross-Site Scripting (XSS), sensitive data exposure, and client-side logic manipulation.
 
@@ -311,39 +213,6 @@ Refers to vulnerabilities within JavaScript code or its environment. While not a
 
 ***
 
-**Open HTTP Redirect**
-A vulnerability where an application accepts untrusted input that could cause the web application to redirect the request to a URL contained within untrusted input. This can lead to phishing attacks or the redirection to malicious sites.
-
-* Low:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
-
-* Medium:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
-
-* High:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
-
-* Impossible:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
-
-***
-
 **SQL Injection (Blind)**
 A type of SQL Injection attack that asks the database true or false questions and determines the answer based on the application's response. This attack is used when the attacker is unable to see the result of an attack directly.
 
@@ -362,139 +231,6 @@ A type of SQL Injection attack that asks the database true or false questions an
 * Impossible:
 > * Original Code: ![blind_imp](https://github.com/Jordan-Scott-1/dvwa_report/assets/97629044/123787a5-dc54-42b6-855e-97f23ad902b0)
 > * Uses parameterized queries (prepared statements), which are immune to SQL Injection, including Blind SQLi. This level ensures that user input cannot alter the query structure as input is treated purely as data.
-
-***
-
-**Weak Session IDs**
-A vulnerability where session IDs are not generated using a secure enough mechanism, making them predictable or easily guessable. This can lead to session hijacking attacks.
-
-* Low:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
-
-* Medium:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
-
-* High:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
-
-* Impossible:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
-
-***
-
-**XSS (Cross-Site Scripting) - DOM**
-A type of XSS where the attack payload is executed as a result of modifying the DOM "environment" in the victim’s browser used by the original client-side script, so that the client-side code runs in an "unexpected" manner. That is, the page itself (the HTTP response that is) does not change, but the client-side code contained in the page executes differently due to the malicious modifications that have occurred in the DOM environment.
-
-* Low:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
-
-* Medium:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
-
-* High:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
-
-* Impossible:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
-
-***
-
-**XSS (Cross-Site Scripting) - Reflected**
-A vulnerability that occurs when an application includes some unescaped user input in its output, allowing an attacker to craft a URL that, when visited by another user, will execute malicious scripts in the user's browser under the domain of the application.
-
-* Low:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
-
-* Medium:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
-
-* High:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
-
-* Impossible:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
-
-***
-
-**XSS (Cross-Site Scripting) - Stored**
-
-Occurs when a web application gathers input from a user which might be malicious, then stores that input in a data store for later use. The input is then displayed to users in a web page without being checked for malicious content.
-
-* Low:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
-
-* Medium:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
-
-* High:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
-
-* Impossible:
-> * Original Code: ENTERIMAGEHERE
-> * Explanation:
->
-> * Alternate Code: ENTERIMAGEHERE
-> * Explanation: 
 
 
 

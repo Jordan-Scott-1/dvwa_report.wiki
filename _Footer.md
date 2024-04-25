@@ -90,6 +90,7 @@ generate report and then save the scan report html page
 
 **File Upload**
 
+
 Low: Purely relies on trust, contents of file are not checked. 
 ![image_2024-04-06_135431802](https://github.com/Jordan-Scott-1/dvwa_report/assets/84673700/e0988480-3052-4832-a540-0d417ce9d858)
 
@@ -116,6 +117,48 @@ High: Extra flags of protection on the ID, and value's are more random
 
 Impossible: ID is tied to the domain on top of randomization, adding further protection.
 ![image_2024-04-06_141418090](https://github.com/Jordan-Scott-1/dvwa_report/assets/84673700/a41851f3-64ba-4f37-8f6b-5ce06cf30b4d)
+
+***
+
+**File Upload**
+Allows users to upload files without adequate security measures in place. This can allow users to upload files that can execute code on the server, disrupt service, or access sensitive data
+
+* Low
+> * original code: ![file_low](https://github.com/Jordan-Scott-1/dvwa_report/assets/97629044/3f1c419b-5055-42a8-929c-1eb8c736bfb4)
+> * No input validation or sanitation. The file specified in the "page" parameter is directly used, which can lead to file inclusion vulnerabilities, allowing attackers to potentially include files from the server or other sources.
+
+* Medium
+> * original code: ![file_med](https://github.com/Jordan-Scott-1/dvwa_report/assets/97629044/495bcb42-9886-40c8-9808-c00213c09bb0)
+> * This snippet attempts to sanitize the input by stripping out HTTP and HTTPS protocols as well as parent directory traversals "../". While this reduces the risk of some external and directory traversal attacks, it does not fully correct the file inclusion vulnerability. 
+
+* High
+* > original code: ![file_high](https://github.com/Jordan-Scott-1/dvwa_report/assets/97629044/935943fc-e1e6-40ac-8ea4-b7743c93ebff)
+* > This code uses pattern matching to limit the files that can be included, allowing only those starting with "file" and "include.php". This approach significantly limits the range of files that can be exploited.
+
+* Impossible
+* > original code: ![file_imp](https://github.com/Jordan-Scott-1/dvwa_report/assets/97629044/5d07dbc4-4a7b-4461-bc7f-4d9d21c175b1)
+* > This code employs strict whitelisting, which allows only a specified list of files to be included. This method is more secure than all previous security levels for preventing file inclusion.
+
+***
+
+**Weak Session ID**
+When a web application generates session IDs that are not sufficiently complex or random. May allow bad actors to guess or manipulate IDs to gain unauthorized access, perform session-hijacking attacks, or fixation.
+
+* Low
+> * ![session_low](https://github.com/Jordan-Scott-1/dvwa_report/assets/97629044/8a100b24-a32d-48e6-9929-dc234df63981)
+> * The Session ID is only an incrementing number, which is extremely predictable and vulnerable to session hijacking attacks. This approach provides minimal security as it makes it easy for attackers to guess the session ids from unsuspecting users.
+
+* Medium
+> * ![session_med](https://github.com/Jordan-Scott-1/dvwa_report/assets/97629044/dace553f-ed82-457b-8a69-0e5f67fe6dfc)
+> * The current time is now the session id, which is slightly less predictable than the previous level, but is still insecure since the time of the creation of the session id can be known or guessed.
+
+* High
+* > ![session_high](https://github.com/Jordan-Scott-1/dvwa_report/assets/97629044/fbc9ea58-6c67-4b73-a56b-f8d641a646fd)
+* > The session id is hashed using MD5 (though MD5 is not considered highly secure by modern standards), this adds a layer of security by hiding the actual value of the session id. However, the base value is still incremented "++" making it still somewhat insecure.
+
+* Impossible
+* > ![session_imp](https://github.com/Jordan-Scott-1/dvwa_report/assets/97629044/5ff708d0-ff8d-41fe-a06d-5e3573f7739b)
+* > This approach combines a random number, the current time, and a static string to generate the session ID. The session ID is also hashed using SHA1 (which is more secure than MD5). The cookie is also set to only transmit over HTTPS and is not accessible via JavaScript, significantly enhancing session security against interception and XSS attacks. 
 
 ***
 
